@@ -1,0 +1,63 @@
+{
+  "name": "matterbridge-leviton",
+  "version": "0.1.0",
+  "description": "Leviton plugin for Matterbridge",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "lint": "eslint src/",
+    "lint:fix": "eslint --fix src/",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:link": "mkdir -p node_modules && ln -sfn \"$(npm root -g)/matterbridge\" node_modules/matterbridge"
+  },
+  "keywords": [
+    "matterbridge",
+    "matter",
+    "leviton",
+    "decora",
+    "smart-home",
+    "iot"
+  ],
+  "author": "Andy Alm",
+  "license": "MIT",
+  "files": [
+    "dist/",
+    "matterbridge-leviton.schema.json",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andyalm/matterbridge-leviton.git"
+  },
+  "homepage": "https://github.com/andyalm/matterbridge-leviton#readme",
+  "bugs": {
+    "url": "https://github.com/andyalm/matterbridge-leviton/issues"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

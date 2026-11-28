@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Email address of your My Leviton account"
+    },
+    "password": {
+      "type": "string",
+      "description": "Password of your My Leviton account (two-factor authentication must be off)",
+      "ui:widget": "password"
+    },
+    "includeDevices": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Only bridge the devices with these names or serial numbers (leave empty to include all)",
+      "default": []
+    },
+    "excludeDevices": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Do not bridge the devices with these names or serial numbers",
+      "default": []
+    },
+    "debug": {
+      "type": "boolean",
+      "description": "Enable debug logging for the plugin",
+      "default": false
+    }
+  }
+}

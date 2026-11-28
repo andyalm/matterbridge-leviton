@@ -1,0 +1,57 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Reads the pnpm version from the packageManager field in package.json
+      - uses: pnpm/action-setup@v6
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Matterbridge must not be listed in package.json, so it is installed globally and linked
+      - name: Link matterbridge
+        run: npm install -g matterbridge && pnpm run dev:link
+
+      - name: Set version from release tag
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+
+      - name: Write release notes to CHANGELOG.md
+        run: echo "$RELEASE_BODY" > CHANGELOG.md
+        env:
+          RELEASE_BODY: ${{ github.event.release.body }}
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Test
+        run: pnpm test
+
+      # Authenticates with npm trusted publishing (OIDC), so no token is configured.
+      # --no-git-checks: the checkout is a detached tag with the version and changelog edited above.
+      - name: Publish
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "$VERSION" == *-* ]]; then
+            pnpm publish --no-git-checks --provenance --tag dev
+          else
+            pnpm publish --no-git-checks --provenance
+          fi
