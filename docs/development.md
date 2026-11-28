@@ -88,4 +88,4 @@ pnpm run lint:fix
 ## CI/CD
 
 - **CI** runs on every push and PR, testing against Node.js 22 and 24. It checks formatting, lint, build, and tests.
-- **Publishing** is automated — creating a GitHub Release sets the version from the release tag, and runs `pnpm publish` with provenance (npm trusted publishing, no token). A prerelease tag such as `v0.2.0-beta.1` is published under the `dev` dist-tag.
+- **Publishing** uses npm staged publishing — creating a GitHub Release sets the version from the release tag, writes `CHANGELOG.md` from the release notes, builds and tests, and runs `pnpm stage publish` with provenance (npm trusted publishing, no token). A prerelease tag such as `v0.2.0-beta.1` is staged under the `dev` dist-tag. A maintainer then approves the staged release with 2FA on npmjs.com (or via `pnpm stage approve`) to make it live.

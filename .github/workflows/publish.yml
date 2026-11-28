@@ -1,4 +1,4 @@
-name: Publish to npm
+name: Stage release to npm
 
 on:
   release:
@@ -46,12 +46,18 @@ jobs:
         run: pnpm test
 
       # Authenticates with npm trusted publishing (OIDC), so no token is configured.
+      # Uses staged publishing so a maintainer must approve the release with 2FA on npm.
       # --no-git-checks: the checkout is a detached tag with the version and changelog edited above.
-      - name: Publish
+      - name: Stage publish
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           if [[ "$VERSION" == *-* ]]; then
-            pnpm publish --no-git-checks --provenance --tag dev
+            pnpm stage publish --no-git-checks --provenance --tag dev
           else
-            pnpm publish --no-git-checks --provenance
+            pnpm stage publish --no-git-checks --provenance
           fi
+          {
+            echo "### Staged \`matterbridge-leviton@${VERSION}\` on npm"
+            echo ""
+            echo "Approve this release with 2FA on [npmjs.com](https://www.npmjs.com/package/matterbridge-leviton) (**Staged Packages** tab) or locally with \`pnpm stage approve\`."
+          } >> "$GITHUB_STEP_SUMMARY"
